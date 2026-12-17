@@ -5,7 +5,7 @@ function daytime(){
  return prefs.sunrise<prefs.sunset?now>=prefs.sunrise&&now<prefs.sunset:now>=prefs.sunrise||now<prefs.sunset
 }
 function appearance(){
- const light=prefs.theme==='Follow lighting'&&lighting()==='Day'||prefs.theme==='Light'||prefs.theme==='Automatic'&&daytime()
+ const light=prefs.theme==='Follow lighting'&&(lighting()==='Day'||lighting()==='Automatic'&&skyPosition().sun.altitude>=0)||prefs.theme==='Light'||prefs.theme==='Automatic'&&daytime()
  document.body.classList.toggle('light',light)
  const style=document.body.style
  for(const id of ['ink','tint','accent'])style.setProperty('--'+id,prefs[id])
@@ -30,6 +30,7 @@ function syncSettings(){
  updateWeatherInfo()
 }
 function setupStudio(){
+ el('skyPlace').onclick=()=>{document.querySelector('[aria-controls=pane4]').click();el('city').focus()}
  setupWeather()
  setupSections()
  for(const [id,name] of Object.entries(visibility)){
@@ -201,6 +202,7 @@ function setupSections(){
  pane.append(controls)
  activate(0)
 }
+
 
 
 

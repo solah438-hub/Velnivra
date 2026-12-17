@@ -36,11 +36,12 @@ const names=['Personal','Work','Gaming']
 let profile=names.includes(localStorage.profile)?localStorage.profile:names[0]
 const key=name=>'velnivra.'+name
 const visibility={showClock:'Clock and date',showSearch:'Search',showLinks:'Bookmarks',brand:'Brand',tools:'Focus and notes',controls:'Wallpaper controls',tasks:'Tasks and daily goal',calendar:'Calendar and events',weather:'Forecast',clocks:'World clocks',stats:'Focus statistics',memo:'Pinned notes'}
-Object.assign(defaults,{showSearch:true,brand:true,tools:true,controls:true,tasks:false,calendar:false,weather:false,clocks:false,stats:false,memo:false,rotation:'Manual',speed:10,parallax:true,effect:'Scene default',intensity:50,soft:0,conditions:'Sea breeze',lighting:'Original',theme:'Follow lighting',sunrise:'07:00',sunset:'19:00',font:'Segoe UI',customFont:'',size:100,ink:'#ffffff',tint:'#16152e',accent:'#cfc4ff',opacity:32,blur:16,minimal:false,goal:3,duration:25,engine:'Google',units:'°C',location:null,zones:['Europe/London','Asia/Tokyo'],todos:[],events:[],history:[],note:'',timer:null,positions:{},volumes:[32,25,18,24],muted:false,soundSync:false,lightning:false,thunder:false})
+Object.assign(defaults,{showSearch:true,brand:true,tools:true,controls:true,tasks:false,calendar:false,weather:false,clocks:false,stats:false,memo:false,rotation:'Manual',speed:10,parallax:true,effect:'Scene default',intensity:50,soft:0,conditions:'Sea breeze',lighting:'Automatic',theme:'Follow lighting',sunrise:'07:00',sunset:'19:00',font:'Segoe UI',customFont:'',size:100,ink:'#ffffff',tint:'#16152e',accent:'#cfc4ff',opacity:32,blur:16,minimal:false,goal:3,duration:25,engine:'Google',units:'°C',location:null,zones:['Europe/London','Asia/Tokyo'],todos:[],events:[],history:[],note:'',timer:null,positions:{},volumes:[32,25,18,24],muted:false,soundSync:false,lightning:false,thunder:false})
 function read(name){
  const data=JSON.parse(localStorage[key(name)]||'null')
  const legacy=name==='Personal'&&!data?{...JSON.parse(localStorage.vista||'{}'),note:localStorage.vistaNote||'',timer:JSON.parse(localStorage.vistaTimer||'null')}:{}
  const p={...structuredClone(defaults),...legacy,...data,wall:4}
+ if(!p.skyVersion){p.skyVersion=1;if(p.lighting==='Original')p.lighting='Automatic'}
  if(p.volumes.length===3)p.volumes.push(24)
  if(p.effect==='Rain'){p.conditions='Rain';p.effect='Scene default'}
  return p
@@ -132,12 +133,12 @@ function tick(){
  if(lastMinute!==minute){
    lastMinute=minute
    if(today!==localDay()){today=localDay();agenda();tasks();statistics()}
-   appearance();wallpaper();refreshMoon()
+   appearance();wallpaper()
  }
  $('time').textContent=minute.replace(/^\d\d/,v=>prefs.hours?v:String(+v%12||12))
  el('period').textContent=prefs.hours?'':now.getHours()<12?'AM':'PM'
  el('date').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
- updateTimer();worldClocks()
+ refreshSky();updateTimer();worldClocks()
 }
 function setTimer(timer){prefs.timer=timer;save();updateTimer()}
 function remaining(){
@@ -192,11 +193,11 @@ function motion(){
  atmosphere(active)
 }
 let lightMode=''
-function lighting(){return prefs.lighting==='Automatic'?(daytime()?'Day':'Night'):prefs.lighting}
+function lighting(){return prefs.lighting}
 function wallpaper(force=false){
  const i=4
  const mode=lighting()
- if(!force&&current===i&&lightMode===mode)return
+ if(!force&&current===i&&lightMode===mode){refreshSky();return}
  const crossing=current===4&&i===4?document.querySelector('.sailboat')?.getAnimations()[0]?.currentTime:null
  lightMode=mode
  el('world').dataset.lighting=mode
@@ -212,6 +213,8 @@ el('motion').onclick=()=>{prefs.paused=!prefs.paused;el('paused').checked=prefs.
 document.addEventListener('visibilitychange',()=>{motion();tick()})
 window.addEventListener('resize',()=>{clearTimeout(resizeTimeout);resizeTimeout=setTimeout(()=>{wallpaper(true);positions()},150)})
 setupStudio();setupWidgets();syncSettings();layout();setInterval(tick,1000)
+
+
 
 
 

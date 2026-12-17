@@ -13,7 +13,7 @@ function setupWidgets(){
  for(const zone of Intl.supportedValuesOf('timeZone'))el('zone').add(new Option(zone.replaceAll('_',' '),zone))
  el('addZone').onclick=()=>{
    if(!prefs.zones.includes(el('zone').value))prefs.zones.push(el('zone').value)
-   prefs.clocks=true;save();syncSettings();widgets()
+   prefs.clocks=true;save();syncSettings();widgets();appearance();wallpaper()
  }
  el('cityForm').onsubmit=findCity
  setInterval(()=>{if(needsForecast()&&!document.hidden)forecast()},1800000)
@@ -113,10 +113,10 @@ async function findCity(e){
  try{
    const {results}=await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=5&name='+encodeURIComponent(el('city').value.trim()))
    root.textContent=results?.length?'':'No cities found.'
-   for(const {name,admin1,country,latitude,longitude} of results||[]){
+   for(const {name,admin1,country,latitude,longitude,timezone} of results||[]){
      button(root,[name,admin1,country].filter(Boolean).join(', '),()=>{
-       prefs.location={name,latitude,longitude};prefs.weather=true;root.replaceChildren()
-       save();syncSettings();widgets()
+       prefs.location={name,latitude,longitude,timezone};prefs.lighting='Automatic';prefs.weather=true;root.replaceChildren()
+       save();syncSettings();widgets();appearance();wallpaper()
      })
    }
  }catch{root.textContent='City search unavailable. Try again later.'}
@@ -146,4 +146,5 @@ async function forecast(){
    const credit=line(root,'Open-Meteo','a');credit.href='https://open-meteo.com/';credit.target='_blank'
  }catch{if(version===weatherVersion){root.textContent='Forecast unavailable.';button(root,'Retry',forecast);liveWeather=null;if(followingWeather())motion()}}
 }
+
 

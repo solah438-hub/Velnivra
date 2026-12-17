@@ -13,16 +13,14 @@ function illustrate(){
  '<radialGradient id="halo"><stop stop-color="#ffefba" stop-opacity=".85"/><stop offset="1" stop-color="#ffd283" stop-opacity="0"/></radialGradient></defs>'
  if(night)art=art.replace('#ffefba','#dfedff').replace('#ffd283','#5d9dfa')
  art+=path('M-90 -30H1690V1040H-90Z','url(#sky)')
- const x=1250,y=302
-
  const stars=seeded(302)
- if(night)art+=repeat(520,()=>oval(stars()*1600,stars()*575,stars()*1.55+.25,1,'#e9faffbf'))
- art+=layer(3,night?'<g id="lunar"></g>':oval(x,y,340,340,'url(#halo)')+oval(x,y,67,67,'#fff8d8'))
- art+=layer(5,'<g class="drift" opacity="'+(night?.22:.82)+'"><image x="-100" y="0" width="1800" height="580" preserveAspectRatio="none" href="'+lagoonSurface(false)+'"/></g>')
+ art+='<g id="starField">'+repeat(480,()=>oval(stars()*1600,stars()*575,stars()*1.35+.25,1,'#e9faffbf'))+'</g>'
+ art+='<foreignObject width="1600" height="577"><canvas xmlns="http://www.w3.org/1999/xhtml" id="heavens" width="2400" height="866" style="position:static;width:1600px;height:577px"></canvas></foreignObject>'
+ art+=layer(5,'<g id="skyClouds" class="drift" opacity="'+(night?.22:.82)+'"><image x="-100" y="0" width="1800" height="580" preserveAspectRatio="none" href="'+lagoonSurface(false)+'"/></g>')
  {
    art+=path('M-80 577H1680V1030H-80Z','url(#sea)')
    art+=path('M-80 577H1680V581H-80Z','#fff3d2aa')
-   art+='<image x="0" y="577" width="1600" height="425" opacity="'+(night?.49:.95)+'" href="'+lagoonSurface(true)+'"/>'
+   art+='<image id="waterTexture" x="0" y="577" width="1600" height="425" opacity="'+(night?.49:.95)+'" href="'+lagoonSurface(true)+'"/>'
    for(let k=0;k<3;k++){
      let waves=repeat(205,()=>{
        const yy=pick(579,1030),xx=pick(-120,1710),w=pick(8,120)*(yy-520)/400
@@ -30,11 +28,11 @@ function illustrate(){
      })
      art+=layer(4+k*3,group('','<g opacity=".4">'+waves+'</g>','waves w'+k))
    }
-   art+=group('',repeat(120,()=>{let yy=pick(580,944);return oval(x+pick(-1,1)*(yy-496)*.55,yy,pick(1,24),pick(.6,2.4),night?'#c3eeffc4':'#fff9bcac')}),'glitter')
+
  }
  {
-   art+=weatherLayers()
-   if(night)art+='<g style="filter:brightness(.46) saturate(.8)">'
+   art+=weatherLayers()+'<foreignObject y="577" width="1600" height="425"><canvas xmlns="http://www.w3.org/1999/xhtml" id="sparkle" width="1600" height="425" style="position:static;width:1600px;height:425px"></canvas></foreignObject>'
+   art+='<g id="islandLight">'
    const island=islandArt()
    art+='<defs>'+grad('beach',['#c59762','#ffeabb','#fff9db','#e0c395'])+'</defs>'
    art+=layer(8,oval(115,649,435,21,'#0769785a')+
@@ -42,7 +40,7 @@ function illustrate(){
      path('M-70 611Q122 588 365 614Q215 618 180 631Q62 622 -70 648Z','#4d504460')+
      '<g id="surf"></g>')
    art+=layer(11,island.trees)
-   if(night)art+='</g>'
+   art+='</g>'
    // The sail, deck and rigging use one local coordinate system, with the waterline at y=375.
    const stroke=(d,color,width)=>path(d,'none',`stroke="${color}" stroke-width="${width}" stroke-linecap="round"`)
    art+='<defs><linearGradient id="linen" x1="0" y1=".3" x2="1" y2=".05">'+
@@ -105,7 +103,7 @@ function illustrate(){
    art+=layer(25,group('translate(-48 915)',island.foreground,'closeFronds'))
  }
  el('art').innerHTML='<svg viewBox="0 0 1600 1000" width="100%" height="100%" preserveAspectRatio="none">'+art+'</svg>'
- refreshMoon()
+ refreshSky(true)
 }
 document.addEventListener('pointermove',e=>{
  if(!prefs.parallax||prefs.paused||current<4)return
@@ -131,7 +129,7 @@ function atmosphere(active){
    const rand=seeded(25),t=elapsed
    ctx.clearRect(0,0,w,h)
    const wind=windAt(state,t)
-   wash(surf,t,state.sea);breeze(t,wind);ocean(ctx,t,wind);stormFrame(ctx,t,state,active)
+   wash(surf,t,state.sea);breeze(t,wind);ocean(ctx,t,wind);reflectSky(t,state);stormFrame(ctx,t,state,active)
    if(!particles)return
    for(let j=0;j<prefs.intensity*(mode==='Mist'?.25:mode==='Petals'?1.1:4);j++){
      const speed=.45+rand(),x=rand()*w,y=rand()*h
@@ -266,37 +264,5 @@ function lagoonBreeze(){
 
 
 
-// Approximate geocentric elongation from the main periodic terms of lunar longitude.
-function lunarPhase(utc=Date.now()){
- const d=utc/86400000-10957.5,rad=Math.PI/180
- const D=297.8501921+12.19074912*d,M=357.5291092+.98560028*d
- const L=134.9633964+13.06499295*d,F=93.272095+13.22935024*d
- const sin=x=>Math.sin(rad*x)
- const moon=D+6.289*sin(L)+1.274*sin(2*D-L)+.658*sin(2*D)+.214*sin(2*L)
-   -.185*sin(M)-.114*sin(2*F)+.059*sin(2*D-2*L)+.057*sin(2*D-M-L)
-   +.053*sin(2*D+L)+.046*sin(2*D-M)+.041*sin(L-M)-.035*sin(D)-.03*sin(L+M)
- const angle=((moon-1.915*sin(M)-.020*sin(2*M))%360+360)%360
- const cosine=Math.cos(angle*rad)
- return {angle,cosine,lit:(1-cosine)/2}
-}
-function refreshMoon(){
- const root=el('lunar')
- if(!root)return
- const {angle,cosine,lit}=lunarPhase()
- const r=67,rx=Math.abs(cosine)*r
- const shape='M0 -67A67 67 0 0 1 0 67A'+Math.max(.001,rx)+' 67 0 0 '+(cosine<0?1:0)+' 0 -67Z'
- const rand=seeded(513)
- let craters=''
- for(let i=0;i<52;i++){
-   const a=rand()*Math.PI*2,d=Math.sqrt(rand())*61
-   craters+='<circle cx="'+Math.cos(a)*d+'" cy="'+Math.sin(a)*d+'" r="'+(1+rand()**3*9)+'" fill="#6885a5" opacity="'+(.035+rand()*.105)+'"/>'
- }
- root.innerHTML=`<g transform="translate(1250 302)">
- <circle r="340" fill="url(#halo)" opacity="${lit*.92}"/>
- <circle r="67" fill="#10305b" opacity=".9"/>
- <clipPath id="moonLight"><path d="${shape}" transform="scale(${angle<=180?1:-1} 1)"/></clipPath>
- <g clip-path="url(#moonLight)"><circle r="67" fill="#edf6ff"/>${craters}</g></g>`
- document.querySelector('#art .glitter')?.style.setProperty('filter','opacity('+(.1+.9*lit)+')')
- root.dataset.illuminated=Math.round(lit*100)
-}
+
 

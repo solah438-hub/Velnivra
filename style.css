@@ -262,3 +262,6 @@ dialog:has(#settings:not([hidden]))>div:first-child{height:70px;padding:0 26px;b
 .controls #mute{padding-inline:9px;margin-left:-5px}
 #mute[aria-pressed=true]{background:#aaaaaf38}
 @media(max-width:420px){.controls #title{font-size:12px;min-width:0;padding-inline:8px}}
+#skyInfo{display:flex;grid-column:1/-1;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #9595be30}
+#skyPlace{background:#8989bd25;padding:7px 12px;font-size:13px}
+#skyState{font-size:13px;opacity:.82;line-height:1.6}

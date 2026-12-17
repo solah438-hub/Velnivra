@@ -1,8 +1,8 @@
 # Velnivra
 
-**A live Maldivian lagoon for your new tab.** A dhoani crosses the water behind your clock and shortcuts. The same breeze moves the palms and sail, and the night sky follows the lunar cycle.
+**A live Maldivian lagoon for your new tab.** A dhoani crosses the water behind your clock and shortcuts. The same breeze moves the palms and sail, and the sky follows the sun and moon at your weather location.
 
-[**Download Velnivra 2.4.0 for Chrome or Edge**](https://github.com/solah438-hub/Velnivra/raw/refs/heads/main/Velnivra.zip) · [Install](#install) · [Customize](#customize) · [Weather and sound](#weather-and-sound) · [Troubleshooting](#troubleshooting)
+[**Download Velnivra 2.5.0 for Chrome or Edge**](https://github.com/solah438-hub/Velnivra/raw/refs/heads/main/Velnivra.zip) · [Install](#install) · [Customize](#customize) · [Weather and sound](#weather-and-sound) · [Troubleshooting](#troubleshooting)
 
 No account or build step is required. The first visit starts with a sea breeze, Google search and a few shortcuts. Extra widgets, audio and lightning are off by default.
 
@@ -61,7 +61,15 @@ Open **Customize** in the bottom-right corner. Select **Personal**, **Work** or 
 
 Wind and gusts influence trunk movement, fronds, the sail and surface chop. Swells lift and pitch the hull, foam forms along the waterline and spray rises at the bow. Wave conditions are a visual estimate from wind, not a marine forecast. Cyclone is a manual simulation only.
 
-**Lighting.** Choose Original, Day, Night or Automatic. Set the switching times in **Appearance**. Night lighting estimates the current lunar phase from the device clock, including waxing and waning, without requesting location. The moon's position and orientation are artistic. Its glow and water highlights follow the illuminated fraction.
+### Sun, moon and twilight
+
+1. In **Customize → Weather & world clocks**, choose a city. Selecting a city turns on **Automatic** lighting. Until you select one, the sky uses Malé, Maldives.
+2. Under **Dhoani Lagoon**, check the location and the current altitude and azimuth of each body. Altitude is measured from the horizon. Azimuth is measured clockwise from north. The sky follows the city even with the forecast card hidden or manual weather selected.
+3. Keep **Automatic** for local sunrise, sunset and moonrise. Original, Day and Night are fixed previews. On upgrade, the former Original default switches to Automatic. The day and night times in **Appearance** control the scheduled interface theme separately.
+
+The browser computes the apparent positions from the current instant and saved coordinates every five seconds. The clock still shows device time. The scene gradually changes color through twilight, moving the reflections along the water and dimming them under clouds. A daytime moon is possible, and some nights have no moon above the horizon.
+
+The panorama compresses a full horizon into the screen. The sun and moon are enlarged for visibility. The lunar surface uses an orbital color map and elevation data with changing illumination, tilt and libration. Sky calculations work offline after a location is saved.
 
 **Sound.** Open **Ambient sounds** and enable **Sync sounds with weather**. Adjust the rain, waves and wind sliders to set their maximum levels. With sync off, play individual layers manually. Audio is synthesized locally and requires interaction with the page. Hidden tabs fade out. **Stop all sounds** stops playback and switches off weather audio and thunder.
 
@@ -95,3 +103,7 @@ Settings use browser local storage. No analytics, remote executable code or acco
 - Original SVG and canvas artwork with pre-rendered palm layers. See `island.js` for the drawing source and `island-assets.js` for the bundled layers.
 - [simplex-noise.js](https://github.com/jwagner/simplex-noise.js) and [Lucide](https://github.com/lucide-icons/lucide) are bundled with their license notices in `assets/`.
 - Design references include [Bonjourr](https://github.com/victrme/Bonjourr), [Mue](https://github.com/mue/mue), [Maldives Traveller](https://maldivestraveller.mv/en/travelguide/mldives-culture), the [FAO coconut palm description](https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=744) and [a Maldives palm photograph](https://unsplash.com/photos/green-and-brown-plant-during-daytime-jD7S2U_UzqE).
+
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross (MIT, license in assets/astronomy.js) supplies solar and lunar positions.
+- Lunar color and elevation maps from the [NASA Scientific Visualization Studio CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/), Ernie Wright, NASA/GSFC, Arizona State University and MIT. The LROC and LOLA maps are bundled in assets/lunar-maps.js so the same renderer works on standalone local pages and new tabs.
+

@@ -25,6 +25,7 @@
 <label>Weather<select id="quickWeather" aria-label="Wallpaper weather"></select></label>
 <label>Lighting<select id="lighting"><option>Original</option><option>Day</option><option>Night</option><option>Automatic</option></select></label>
 
+<div id="skyInfo"><button id="skyPlace"></button><span id="skyState"></span></div>
 <label>Pause motion<input type="checkbox" id="paused"></label>
 <label>Pointer parallax<input type="checkbox" id="parallax"></label>
 <label>Animation speed<input type="range" min="1" max="20" id="speed"></label>
@@ -34,7 +35,7 @@
 <label>Wallpaper blur<input type="range" id="soft" min="0" max="22"></label></details>
 <details><summary>Appearance</summary>
 <label>Interface theme<select id="theme"><option>Follow lighting</option><option>Dark</option><option>Light</option><option>Automatic</option></select></label>
-<label>Day begins<input type="time" id="sunrise"></label><label>Night begins<input type="time" id="sunset"></label>
+<label>Interface day begins<input type="time" id="sunrise"></label><label>Interface night begins<input type="time" id="sunset"></label>
 <label>Typeface<select id="font"><option>Segoe UI</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Consolas</option><option>Trebuchet MS</option><option>Custom</option></select></label>
 <label>Installed font<input id="customFont" type="text" placeholder="Font name"></label>
 <label>Clock size<input type="range" min="60" max="145" id="size"></label>
@@ -80,8 +81,9 @@
 <section id="focus"><div id="count"></div><div class="row" id="lengths"></div><div class="row"><button id="reset">Reset</button><button class="primary" id="start">Start</button></div></section>
 <section id="edit"><form id="linkForm"><label>Name<input id="label" maxlength="32" required></label><label>Website<input id="url" placeholder="example.com" required></label><label>Folder<input id="folder" maxlength="32" placeholder="Leave blank to pin"></label><p id="error"></p><div class="row"><button type="button" id="remove">Delete</button><button class="primary">Save shortcut</button></div></form></section>
 <section id="folderView"></section></dialog>
-<script src="assets/noise.js"></script><script src="scene.js"></script><script src="island-assets.js"></script><script src="ambience.js"></script><script src="weather.js"></script><script src="art.js"></script><script src="studio.js"></script><script src="widgets.js"></script><script src="app.js"></script>
+<script src="assets/noise.js"></script><script src="scene.js"></script><script src="island-assets.js"></script><script src="ambience.js"></script><script src="weather.js"></script><script src="assets/astronomy.js"></script><script src="assets/lunar-maps.js"></script><script src="sky.js"></script><script src="art.js"></script><script src="studio.js"></script><script src="widgets.js"></script><script src="app.js"></script>
 </body></html>
+
 
 
 

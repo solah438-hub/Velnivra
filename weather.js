@@ -71,13 +71,14 @@ function weatherLayers(){
 }
 function makeOcean(state){
  const {sea,rain,cloud,mist,storm}=state
- const dark=lightMode==='Night'
+ const dark=lightMode==='Night'||lightMode==='Automatic'&&skyPosition().sun.altitude< -5
  const overcast=clamp01((cloud-.28)*1.45)
  el('overcast').style.opacity=overcast
  el('overcast').style.filter=dark?'brightness(.29)':'brightness('+(1-.38*rain)+')'
  el('seaShade').style.opacity=overcast*.72
  el('seaShade').style.filter=dark?'brightness(.45)':'none'
  el('art').style.filter='saturate('+(1-.52*overcast)+') brightness('+(1-.19*overcast)+')'
+ refreshSky(true)
  const boat=document.querySelector('.sailboat')
  const sailing=boat.getAnimations()[0],hull=el('heave'),spray=el('bowFoam')
  const scale=hull.parentElement.parentElement.transform.baseVal[0].matrix
@@ -259,3 +260,4 @@ function waterSurface(sea,dark){
  }
  return draw
 }
+

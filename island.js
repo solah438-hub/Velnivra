@@ -155,9 +155,9 @@ function lagoonSurface(water){
      const z=Math.log1p(y/45)*57,phase=x/(17+v*67)
      const a=noise(phase,z),b=noise(phase*2.2,z*2.6),d=noise(phase*5,z*4)
      const chop=a+.45*b+.25*d,crest=Math.max(0,chop-.66)
-     const glint=Math.exp(-((u-.78)**2)/(.001+.026*v*v))
+
      const reef=noise(x/217,y/61)+.45*noise(x/83,y/34)
-     const reflection=glint*Math.max(0,chop+.15)
+     const reflection=0
      const shade=chop*.21+crest*.8+reef*.105+reflection*.87+(random()-.5)*.09
      data[i]=shade<0?1:reflection>.2?255:178
      data[i+1]=shade<0?49:255
@@ -178,5 +178,6 @@ function lagoonSurface(water){
  surfaceCache.set(water,src)
  return src
 }
+
 
 

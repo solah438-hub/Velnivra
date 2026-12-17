@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Velnivra — Live New Tab",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Dhoani Lagoon with animated weather, search, bookmarks, customizable widgets and three local profiles.",
   "chrome_url_overrides": {"newtab":"index.html"}
 }
+
 
 
 
