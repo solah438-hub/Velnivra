@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velnivra</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="world"><div id="art"></div><canvas id="fx"></canvas></div><div id="shade"></div>
+<header><strong><i data-icon="mountain-snow"></i>Velnivra</strong>
+<div class="glass"><button id="focusBtn"><i data-icon="timer"></i><span id="status">Focus</span></button><b></b><button id="notesBtn"><i data-icon="notebook-pen"></i>Notes</button></div></header>
+<main>
+<section id="clock"><div><time></time><small id="period"></small></div><div id="date"></div></section>
+<form id="search" action="https://www.google.com/search">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-label="Google"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36Z"/></svg>
+<input type="search" name="q" placeholder="Search Google" aria-label="Search Google" required autocomplete="off">
+<button aria-label="Search"><i data-icon="arrow-right"></i></button></form>
+<nav id="links" aria-label="Shortcuts"></nav></main><aside id="leftRail"></aside><aside id="rightRail"></aside><button id="done" hidden>Done arranging</button>
+<footer><div class="controls glass"><button id="motion"></button><button id="mute" aria-label="Mute sounds" aria-pressed="false"></button><b></b><span id="title">Dhoani Lagoon</span></div>
+<button id="custom" class="glass"><i data-icon="sliders-horizontal"></i><span>Customize</span></button></footer>
+<dialog><div class="row"><h2></h2><button id="close" title="Close"><i data-icon="x"></i></button></div>
+<section id="settings">
+<div class="profile">Profile<select id="profile"><option>Personal</option><option>Work</option><option>Gaming</option></select></div>
+<details open><summary>Dhoani Lagoon</summary>
+<div class="lagoonPreview"><strong id="weatherLabel"></strong><button id="weatherDetail"></button></div>
+<label>Weather<select id="quickWeather" aria-label="Wallpaper weather"></select></label>
+<label>Lighting<select id="lighting"><option>Original</option><option>Day</option><option>Night</option><option>Automatic</option></select></label>
+
+<label>Pause motion<input type="checkbox" id="paused"></label>
+<label>Pointer parallax<input type="checkbox" id="parallax"></label>
+<label>Animation speed<input type="range" min="1" max="20" id="speed"></label>
+<label>Extra effects<select id="effect"><option>Scene default</option><option>Snow</option><option>Stars</option><option>Mist</option><option>None</option></select></label>
+<label>Effect intensity<input type="range" min="1" max="100" id="intensity"></label>
+<label>Dim wallpaper<input type="range" id="dim" min="0" max="85"></label>
+<label>Wallpaper blur<input type="range" id="soft" min="0" max="22"></label></details>
+<details><summary>Appearance</summary>
+<label>Interface theme<select id="theme"><option>Follow lighting</option><option>Dark</option><option>Light</option><option>Automatic</option></select></label>
+<label>Day begins<input type="time" id="sunrise"></label><label>Night begins<input type="time" id="sunset"></label>
+<label>Typeface<select id="font"><option>Segoe UI</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Consolas</option><option>Trebuchet MS</option><option>Custom</option></select></label>
+<label>Installed font<input id="customFont" type="text" placeholder="Font name"></label>
+<label>Clock size<input type="range" min="60" max="145" id="size"></label>
+<label>Text color<input type="color" id="ink"></label><label>Glass tint<input type="color" id="tint"></label>
+<label>Accent<input type="color" id="accent"></label>
+<label>Glass opacity<input type="range" min="0" max="100" id="opacity"></label>
+<label>Glass blur<input type="range" min="0" max="40" id="blur"></label></details>
+<details><summary>Layout & widgets</summary>
+<button class="primary" id="arrange">Arrange widgets</button><button id="restore">Reset layout</button>
+<label>Wallpaper only · M<input id="minimal" type="checkbox"></label>
+<p>Press M or Escape, or double-click the wallpaper to return.</p>
+<div id="visibility"></div>
+<label>24-hour time<input type="checkbox" id="hours"></label>
+<label>Daily task goal<input type="number" id="goal" min="1" max="99"></label>
+<label>Focus session (min)<input type="number" id="duration" min="1" max="180"></label>
+</details>
+<details><summary>Search & bookmarks</summary>
+<label>Search engine<select id="engine"><option>Google</option><option>DuckDuckGo</option><option>Bing</option><option>Brave</option><option>YouTube</option></select></label>
+<label>Open links in new tabs<input type="checkbox" id="tabs"></label>
+<h3>Shortcuts & folders</h3><p>Drag to reorder. Give shortcuts the same folder name to group them.</p><div id="editList"></div><button id="add"><i data-icon="plus"></i>Add shortcut</button></details>
+<details><summary>Weather & world clocks</summary>
+<label>Scene weather<select id="conditions"></select></label>
+<p id="weatherHint" role="status"></p>
+<div id="weatherReport"></div>
+<h3>Weather widget</h3>
+<p>City searches and enabled forecasts use Open-Meteo. Your selected coordinates are sent for forecasts.</p>
+<form id="cityForm" class="row"><input id="city" placeholder="Search city" required minlength="2"><button>Find</button></form><div id="cities"></div>
+<label>Forecast location<span id="place"></span></label>
+<label>Temperature<select id="units"><option>°C</option><option>°F</option></select></label>
+<h3>World clocks</h3><select id="zone" aria-label="Time zone"></select><button id="addZone">Add world clock</button><div id="zones"></div></details>
+<details><summary>Ambient sounds</summary><label>Mute all sounds<input type="checkbox" id="muted"></label>
+<label>Sync sounds with weather<input id="soundSync" type="checkbox"></label>
+<p id="mixStatus" role="status"></p>
+<div id="sounds"></div>
+<h3>Storm effects</h3>
+<label>Lightning flashes<input type="checkbox" id="lightning"></label>
+<label>Delayed thunder<input type="checkbox" id="thunder"></label>
+<p>Storm rain and Cyclone can produce occasional flashes. Thunder arrives later for more distant strikes. Both effects work independently.</p>
+<button id="silence">Stop all sounds</button></details>
+<details><summary>Backup & restore</summary><p>Export all three profiles, including notes, tasks, events and focus history.</p><button id="export">Export JSON</button><label class="upload">Import JSON<input id="import" type="file" accept=".json"></label></details>
+</section>
+<section id="notes"><textarea placeholder="Write a note…" aria-label="Notes"></textarea><p id="saved">Saved locally as you type</p></section>
+<section id="focus"><div id="count"></div><div class="row" id="lengths"></div><div class="row"><button id="reset">Reset</button><button class="primary" id="start">Start</button></div></section>
+<section id="edit"><form id="linkForm"><label>Name<input id="label" maxlength="32" required></label><label>Website<input id="url" placeholder="example.com" required></label><label>Folder<input id="folder" maxlength="32" placeholder="Leave blank to pin"></label><p id="error"></p><div class="row"><button type="button" id="remove">Delete</button><button class="primary">Save shortcut</button></div></form></section>
+<section id="folderView"></section></dialog>
+<script src="assets/noise.js"></script><script src="scene.js"></script><script src="island-assets.js"></script><script src="ambience.js"></script><script src="weather.js"></script><script src="art.js"></script><script src="studio.js"></script><script src="widgets.js"></script><script src="app.js"></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
